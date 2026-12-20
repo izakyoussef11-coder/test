@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Qahwa — Cafés tunisiens</title>
+<meta name="claude:search" content="Single-screen animated product hero for a fictional Tunisian coffee roaster, Qahwa. Five coffees (Arbi, Turc, Capucin, Noisette, Glacé) with prices in dinars; an open coffee tin, flying beans, a giant tilted headline and burst colour-flood transitions. Resembles a flavour carousel landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..125,900&family=DM+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--cr:#fff5ea;--ink:#2b1014}
+html,body{height:100%;margin:0;overflow:hidden;touch-action:none;-webkit-font-smoothing:antialiased;font:500 15px/1.4 'DM Sans',system-ui,sans-serif;color:var(--ink);background:#C9A27A}
+.bg{position:fixed;inset:0}
+#g{position:fixed;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage{position:fixed;left:0;top:0;transform-origin:0 0}
+.art{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
+.pw,.fw,.it{position:absolute;inset:0}.pw{position:absolute}.it svg{width:100%;height:100%;display:block;overflow:visible}
+h1{position:absolute;margin:0;font:italic 900 166px/.88 Archivo,'Arial Black',sans-serif;font-variation-settings:"wdth" 74;letter-spacing:-.02em;text-transform:uppercase;color:var(--cr);white-space:nowrap;transform:rotate(-9.5deg);transform-origin:0 0;width:max-content}
+.ln{display:block;overflow:hidden;padding:.09em .12em .02em .02em;margin:-.09em -.12em -.02em -.02em}.ln+.ln{margin-left:.24em}
+.ch{display:inline-block;transform-origin:50% 100%}
+.u{position:absolute}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.pill{background:var(--cr);border-radius:99px;display:flex;align-items:center;font-weight:800;font-size:15.5px}
+#logo{left:55px;top:18px;font:italic 900 40px/1 Archivo,sans-serif;font-variation-settings:"wdth" 100;color:var(--cr);text-decoration:none;letter-spacing:-.02em}
+#nav{left:519px;top:34px;display:flex;gap:47px;font-weight:700;font-size:15.5px}
+#nav a{color:inherit;text-decoration:none;padding-bottom:10px}#nav a:hover,#nav a.a{text-decoration:underline wavy 1.5px;text-underline-offset:6px}
+#tin{right:83px;top:16px;width:166px;height:53px;justify-content:center;gap:10px;transition:transform .4s}#tin:hover{transform:scale(1.04)}
+#cnt{min-width:28px;height:28px;border-radius:99px;background:var(--ink);color:var(--cr);font-size:13px;display:grid;place-items:center}
+#lab{left:56px;top:94px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase}#lab i{width:32px;height:1.5px;background:var(--ink)}
+#desc{left:56px;bottom:126px;width:360px;font-size:15.5px;line-height:1.42;min-height:44px}
+#ing{left:56px;bottom:100px;font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;color:inherit}
+#ctl{left:56px;bottom:25px;display:flex;gap:16px}
+#qty{width:124px;height:53px;justify-content:space-between;padding:0 18px;box-sizing:border-box;font-size:16px}
+#qty button{width:26px;height:26px;font-size:24px;font-weight:700;line-height:1;transition:transform .2s}#qty button:active{transform:scale(.8)}
+#add{height:53px;padding:0 30px;gap:14px;font-size:16px;transition:background .4s,color .4s,transform .4s cubic-bezier(.2,.7,.1,1)}#add:hover{background:var(--ink);color:var(--cr);transform:translateY(-2px)}#add:active{transform:scale(.96)}#add b{width:1.5px;height:20px;background:currentColor;opacity:.6}
+#sel{right:34px;top:216px;width:73px;display:flex;flex-direction:column;gap:5px}
+#sel button{width:73px;height:68px;position:relative;transition:transform .4s;filter:saturate(.85)}#sel button svg{width:100%;height:100%}
+#sel button:hover{transform:scale(1.1) rotate(-6deg)}#sel button.a{transform:scale(1.18);filter:none}#sel button:after{content:"";position:absolute;left:-10px;top:31px;width:5px;height:5px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .4s}#sel button.a:after{transform:scale(1)}
+.ar{right:51px;width:42px;height:42px;border:1.6px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:.3s}.ar:hover{background:var(--ink)}.ar:hover svg{stroke:var(--cr)}.ar:active{transform:scale(.9)}.ar svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html.m #nav,html.m .ar,html.m #ing{display:none}
+html.m #logo{left:22px;top:18px;font-size:32px}html.m #tin{right:20px;top:14px;height:46px;width:auto;padding:0 12px 0 14px;font-size:0}
+html.m #lab{left:24px;top:84px;font-size:10.5px;gap:10px}
+html.m #desc{left:24px;bottom:calc(150px + var(--sb,0px));width:290px;font-size:14px;line-height:1.38;min-height:58px}
+html.m #sel{flex-direction:row;left:20px;right:auto;top:auto;bottom:calc(84px + var(--sb,0px));width:auto;gap:4px}html.m #sel button{width:52px;height:48px}html.m #sel button:after{left:24px;top:auto;bottom:-6px}
+html.m #ctl{left:24px;right:24px;bottom:calc(20px + var(--sb,0px));gap:12px}html.m #qty{width:118px;height:52px}html.m #add{flex:1;height:52px;padding:0 18px;justify-content:center}html.m #add:hover{background:var(--cr);color:var(--ink);transform:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="bn" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="34" ry="44" fill="currentColor" transform="rotate(25 50 50)"/><path d="M40 9C26 38 68 62 58 92" stroke="#1c0d07" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="35" rx="5" ry="13" fill="#fff" opacity=".18" transform="rotate(25 33 35)"/></symbol></defs></svg>
+<div class="bg" id="b1"></div><div class="bg" id="b2" style="clip-path:circle(0px at 50% 50%)"></div><div id="g"></div>
+<main class="stage" id="st">
+<div class="art" id="art"></div>
+<a class="u" id="logo" href="#" aria-label="Qahwa">Qahwa<sup style="font-size:12px">®</sup></a>
+<nav class="u" id="nav"><a class="a" href="#">Cafés</a><a href="#">Notre histoire</a><a href="#">Livraison</a></nav>
+<button class="u pill" id="tin"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2b1014" stroke-width="1.7" stroke-linejoin="round"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg><span>Mon panier</span><span id="cnt">0</span></button>
+<div class="u" id="lab"><svg width="18" height="18" viewBox="-12 -12 24 24"><path d="M0-11L3-3 11 0 3 3 0 11-3 3-11 0-3-3z" fill="#2b1014"/></svg><span>Café tunisien</span><i></i><span id="num">01 / 05</span></div>
+<p class="u" id="desc"></p><a class="u" id="ing" href="#">Origine &amp; arômes +</a>
+<div class="u" id="ctl"><div class="pill" id="qty"><button id="mn" aria-label="Moins">−</button><span id="q">1</span><button id="pl" aria-label="Plus">+</button></div><button class="pill" id="add"><span>Ajouter</span><b></b><span id="pr"></span></button></div>
+<div class="u" id="sel"></div>
+<button class="u ar" id="up" style="top:171px" aria-label="Previous flavour"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<button class="u ar" id="dn" style="top:583px" aria-label="Next flavour"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+</main>
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=function(s){return document.querySelector(s)};
+var F=[
+{n:'Arbi',h:['CAFÉ','ARBI'],c1:'#FFDFAE',c2:'#F2994A',t:'#7a3b1d',s:['ZHAR','DOUX'],g:'flw',sp:'#4a2a1a',p:12.5,d:"Café arabe moulu fin, parfumé à l'eau de fleur d'oranger. Torréfié à Tunis, 250 g en boîte."},
+{n:'Turc',h:['CAFÉ','TURC'],c1:'#F4C9C0',c2:'#C4655A',t:'#5b2230',s:['BIEN','CORSÉ'],g:'car',sp:'#3b2012',p:13,d:"Mouture poudre, cardamome verte et corps généreux, à préparer dans la cezve. 250 g en boîte."},
+{n:'Capucin',h:['CAFÉ','CAPUCIN'],c1:'#F3E3CF',c2:'#C9A27A',t:'#3d2a1d',s:['CRÈME','DOUCE'],g:'cin',sp:'#b98a5e',p:14.5,d:"Le petit crème de nos cafés: espresso rond, finale douce de cacao. 250 g en grains."},
+{n:'Noisette',h:['CAFÉ','NOISETTE'],c1:'#F1E3A6',c2:'#C7A23A',t:'#4a3a12',s:['100%','NOIX'],g:'haz',sp:'#8a5a35',p:15,d:"Arabica doux aux notes de noisette grillée, sans arôme ajouté. 250 g en grains."},
+{n:'Glacé',h:['CAFÉ','GLACÉ'],c1:'#D7E7FF',c2:'#6FA3E8',t:'#1f3f73',s:['BIEN','FRAIS'],g:'ice',sp:'#c9a07a',p:11.9,d:"Infusion à froid, douce et peu acide, prête à servir sur glace. 250 g moulu."}];
+var G={
+flw:'<g fill="#fff"><circle cx="50" cy="22" r="19"/><circle cx="76" cy="41" r="19"/><circle cx="66" cy="72" r="19"/><circle cx="34" cy="72" r="19"/><circle cx="24" cy="41" r="19"/></g><circle cx="50" cy="52" r="10" fill="#f3c65a"/>',
+car:'<g transform="rotate(-25 50 50)"><ellipse cx="50" cy="50" rx="22" ry="40" fill="#8fb35a"/><path d="M50 12V88M38 18Q34 50 38 82M62 18Q66 50 62 82" stroke="#5f8038" stroke-width="3" fill="none"/></g>',
+cin:'<rect x="36" y="4" width="28" height="92" rx="14" fill="#a5632f" transform="rotate(30 50 50)"/><path d="M43 12V88M57 10V90" stroke="#7a4219" stroke-width="3" transform="rotate(30 50 50)"/>',
+haz:'<ellipse cx="50" cy="58" rx="32" ry="34" fill="#a8703e"/><path d="M18 42Q50 8 82 42Q50 52 18 42z" fill="#6f4522"/><path d="M30 70Q36 84 44 88" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35" fill="none"/>',
+ice:'<rect x="14" y="14" width="72" height="72" rx="14" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-width="3" transform="rotate(14 50 50)"/><path d="M28 32L46 26" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'};
+var MP=[[778,434,84],[581,578,88],[697,458,88],[521,492,84],[601,356,87],[476,370,86],[519,252,84],[337,394,85],[353,317,56],[180,251,78]];
+var cu=0,busy=false,qty=1,count=0,first=true,sc=1,sx=0,artS=1,ax=0,ay=0,mob=false,mx=0,my=0,tmx=0,tmy=0,O=[];
+var art=$('#art');
+function mk(x,y,w,h,d,fl,tag){var pw=document.createElement('div');pw.className='pw';pw.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';var fw=document.createElement('div');fw.className='fw';var it=document.createElement('div');it.className='it';fw.appendChild(it);pw.appendChild(fw);art.appendChild(pw);var o={pw:pw,fw:fw,it:it,d:d,fl:fl,x:x,y:y,w:w,h:h};O[tag]=o;return o}
+mk(610,96,240,240,18,[8,3.5,1.2,.55],'fruit');
+var sp=mk(0,117,909,565,6,[2.5,.5,2,.45],'splash');sp.it.style.transformOrigin='97% 88%';
+var h1=document.createElement('h1');art.appendChild(h1);
+var mints=[];for(var i=0;i<10;i++){var m=MP[i];mints.push(mk(m[0],m[1],m[2],m[2],10+i*2.6,[5+(i%3)*2.5,5,i*1.7,.7+(i%4)*.13],'m'+i))}
+mk(671,356,321,396,9,0,'tin');mk(797,381,466,466,14,0,'lid');mk(1044,315,105,104,22,[3,5,.4,.8],'stk');
+var lid=O.lid,fruit=O.fruit;
+var poly='';for(i=0;i<64;i++){var r=i%2?43:51,a=i*Math.PI/32;poly+=(r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1)+' '}
+function TIN(f){var b='';[[110,40,0],[160,32,40],[205,44,90],[135,58,130],[180,60,170]].forEach(function(p){b+='<use href="#bn" x="'+p[0]+'" y="'+p[1]+'" width="50" height="46" transform="rotate('+p[2]+' '+(p[0]+25)+' '+(p[1]+23)+')" style="color:#5a3220"/>'});
+return '<path d="M10 60V330Q160 395 311 330V60Z" fill="'+f.t+'"/><ellipse cx="160" cy="60" rx="150" ry="46" fill="#1c0d07" stroke="#ffffff55" stroke-width="5"/>'+b+'<path d="M10 175Q160 220 311 175V275Q160 322 10 275Z" fill="#fff5ea"/><text x="160" y="232" text-anchor="middle" font-family="Archivo,sans-serif" font-style="italic" font-weight="900" font-size="34" fill="'+f.t+'">QAHWA</text><text x="160" y="262" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="19" letter-spacing="3" fill="'+f.t+'">'+f.n.toUpperCase()+'</text>'}
+function LID(f){return '<g transform="rotate(-14 233 233)"><circle cx="233" cy="233" r="222" fill="'+f.t+'"/><circle cx="233" cy="233" r="200" fill="#000" fill-opacity=".14" stroke="#fff5ea" stroke-width="5"/><circle cx="233" cy="233" r="176" fill="none" stroke="#fff5ea" stroke-width="2" stroke-dasharray="3 9"/><text x="233" y="215" text-anchor="middle" font-family="Archivo,sans-serif" font-style="italic" font-weight="900" font-size="86" fill="#fff5ea">QAHWA</text><text x="233" y="262" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="24" letter-spacing="6" fill="#fff5ea">CAFÉ TUNISIEN</text><text x="233" y="312" text-anchor="middle" font-family="Archivo,sans-serif" font-style="italic" font-weight="900" font-size="46" fill="#fff5ea">'+f.n.toUpperCase()+'</text><g fill="#fff" opacity=".4"><circle cx="120" cy="150" r="9"/><circle cx="340" cy="320" r="7"/><circle cx="300" cy="120" r="5"/></g></g>'}
+function SPL(f){return '<svg viewBox="0 0 909 565"><path d="M880 440C770 350 700 230 520 190 380 160 250 205 120 130 80 105 40 85 0 100 40 175 80 215 160 255 300 330 380 315 500 375 620 435 700 505 880 505Z" fill="'+f.sp+'"/><g fill="'+f.sp+'"><circle cx="560" cy="120" r="14"/><circle cx="660" cy="170" r="9"/><circle cx="300" cy="140" r="11"/><circle cx="440" cy="440" r="13"/><circle cx="250" cy="300" r="8"/></g><path d="M200 170Q330 210 470 250" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".18" fill="none"/></svg>'}
+function fit(){var f=F[cu];h1.style.fontSize=(mob?mobFS:166/artS)+'px'}
+var mobFS=100;
+function setHead(){var f=F[cu];h1.innerHTML=f.h.map(function(l){return '<span class="ln">'+l.split('').map(function(c){return '<span class="ch">'+c+'</span>'}).join('')+'</span>'}).join('');
+h1.querySelectorAll('.ch').forEach(function(c){c.onmouseenter=function(){if(!busy)gsap.fromTo(c,{scaleY:.78,scaleX:1.12},{scaleY:1,scaleX:1,duration:.9,ease:'elastic.out(1,.35)'})}});
+if(mob){h1.style.fontSize='100px';var l=h1.children,w=Math.max(l[0].offsetWidth,l[1].offsetWidth+26);mobFS=Math.min(122,100*(Dw-60)/w)/artS}
+h1.style.fontSize=(mob?mobFS:166/artS)+'px'}
+var Dw=1344;
+function setArt(){var f=F[cu];
+ fruit.it.innerHTML='<svg viewBox="0 0 100 100">'+G[f.g]+'</svg>';
+ sp.it.innerHTML=SPL(f);O.tin.it.innerHTML='<svg viewBox="0 0 321 396">'+TIN(f)+'</svg>';lid.it.innerHTML='<svg viewBox="0 0 466 466">'+LID(f)+'</svg>';
+ mints.forEach(function(m,i){m.it.style.color=['#5a3220','#6b3f27','#4a2a1a'][(i+cu)%3];m.it.innerHTML='<svg viewBox="0 0 100 100" style="transform:rotate('+(i*37)+'deg)"><use href="#bn"/></svg>'});
+ O.stk.it.innerHTML='<svg viewBox="-52 -52 104 104"><polygon points="'+poly+'" fill="#3a0b10"/><g transform="rotate(-6)" font-family="Archivo,sans-serif" font-style="italic" font-weight="900" font-size="19" fill="#fff5ea" text-anchor="middle"><text y="-3">'+f.s[0]+'</text><text y="19">'+f.s[1]+'</text></g></svg>';
+ h1.style.color=f.c1==='#FFE680'?'#fff9ee':'#fff5ea';
+ setHead();$('#desc').textContent=f.d;$('#num').textContent='0'+(cu+1)+' / 05';price();
+ document.querySelectorAll('#sel button').forEach(function(b,i){b.classList.toggle('a',i==cu)});
+ $('#st').style.setProperty('--c',f.c2)}
+function bg(el,f){el.style.background='radial-gradient(120% 120% at 8% 0%,'+f.c1+' 0%,'+f.c2+' 78%)'}
+function price(){$('#pr').textContent=(qty*F[cu].p).toFixed(3).replace('.',',')+' DT'}
+// selector
+F.forEach(function(f,i){var b=document.createElement('button');b.setAttribute('aria-label',f.n);b.innerHTML='<svg viewBox="0 0 321 440" style="overflow:visible"><g transform="translate(0,20)">'+TIN(f)+'</g></svg>';b.onclick=function(){go(i)};$('#sel').appendChild(b)});
+// layout
+function layout(){var W=innerWidth,H=innerHeight,st=$('#st'),hw=document.documentElement;mob=W/H<.8||W<560;hw.classList.toggle('m',mob);
+ var pr=document.createElement('div');pr.style.cssText='position:fixed;bottom:0;height:env(safe-area-inset-bottom,0px)';document.body.appendChild(pr);var sbp=pr.offsetHeight;pr.remove();
+ var Ws,Hs;
+ if(!mob){var Wd=Math.max(900,752*W/H);sc=Math.min(H/752,W/Wd);Ws=Math.min(W/sc,1560);Hs=H/sc;sx=(W-Ws*sc)/2;artS=Math.min(1,(Ws-527)/592);ax=(Ws-81)-1263*artS;ay=Hs-752*artS;$('#nav').style.display=Ws<1130?'none':''}
+ else{Dw=Math.max(430,760*W/H);sc=W/Dw;Ws=Dw;Hs=H/sc;sx=0;var sb=sbp/sc;st.style.setProperty('--sb',sb+'px');hw.style.setProperty('--sb',sb+'px');var bt=Hs-212-sb;artS=Math.max(.44,Math.min(.62,(bt-395)/466));ax=Dw+6-1263*artS;ay=bt-847*artS;$('#nav').style.display=''}
+ st.style.width=Ws+'px';st.style.height=Hs+'px';st.style.transform='translate('+sx+'px,0) scale('+sc+')';
+ art.style.transform='translate('+ax+'px,'+ay+'px) scale('+artS+')';
+ h1.style.left=((mob?26:60)-ax)/artS+'px';h1.style.top=((mob?166:158)-ay)/artS+'px';
+ if(O.tin.it.firstChild)setHead()}
+// animations
+var MOUTH=[800,500];
+function mDelta(m){return {x:MOUTH[0]-(m.x+m.w/2),y:MOUTH[1]-(m.y+m.h/2)}}
+function burst(init){
+ var tl=gsap.timeline({defaults:{ease:'power3.out'},onComplete:function(){busy=false}});
+ var chs=h1.querySelectorAll('.ch');
+ tl.fromTo(lid.it,{x:-118,y:-22,rotation:init?-40:0},{x:0,y:0,rotation:0,duration:.9,ease:'back.out(1.6)'},0)
+ .fromTo(sp.it,{clipPath:'circle(0% at 97% 88%)',scale:.86},{clipPath:'circle(150% at 97% 88%)',scale:1,duration:1.05,ease:'power2.out'},.08);
+ mints.forEach(function(m,i){var d=mDelta(m);tl.fromTo(m.it,{x:d.x,y:d.y,scale:.25,rotation:-160-i*30,opacity:0},{x:0,y:0,scale:1,rotation:0,opacity:1,duration:.95+i*.03,ease:'back.out(1.25)'},.14+i*.045)});
+ tl.fromTo(fruit.it,{scale:0,rotation:-70,x:120,y:190},{scale:1,rotation:0,x:0,y:0,duration:1,ease:'back.out(1.5)'},.22)
+ .fromTo(chs,{yPercent:115,rotation:9},{yPercent:0,rotation:0,duration:.8,stagger:.035,ease:'power4.out'},.12)
+ .fromTo(O.stk.it,{scale:0,rotation:-200},{scale:1,rotation:0,duration:.8,ease:'back.out(2.2)'},.55)
+ .fromTo(['#desc','#num'],{y:14,opacity:0},{y:0,opacity:1,duration:.5,stagger:.06},.3);
+ return tl}
+function go(to){
+ to=(to+F.length)%F.length;if(busy||to==cu)return;busy=true;var nf=F[to];
+ if(RM){cu=to;setArt();bg($('#b1'),nf);document.body.style.background=nf.c2;busy=false;return}
+ var tl=gsap.timeline({defaults:{ease:'power3.in'}});
+ mints.forEach(function(m,i){var d=mDelta(m);tl.to(m.it,{x:d.x,y:d.y,scale:.25,rotation:140,opacity:0,duration:.42,ease:'power2.in'},(9-i)*.022)});
+ tl.to(sp.it,{clipPath:'circle(0% at 97% 88%)',scale:.9,duration:.5,ease:'power2.in'},.05)
+ .to(fruit.it,{scale:0,rotation:60,x:120,y:190,duration:.42},.02)
+ .to(h1.querySelectorAll('.ch'),{yPercent:-115,rotation:-6,duration:.4,stagger:.018},0)
+ .to(O.stk.it,{scale:0,rotation:160,duration:.35},0).to(['#desc','#num'],{y:-12,opacity:0,duration:.25},0)
+ .to(lid.it,{x:-118,y:-22,duration:.42,ease:'power3.inOut'},.16);
+ tl.add('fl',.62);
+ var b2=$('#b2');tl.add(function(){bg(b2,nf)},'fl');
+ var lc=[sx+sc*(ax+artS*(1030-118)),sc*(ay+artS*(614-22))],W=innerWidth,H=innerHeight,rad=Math.max(Math.hypot(lc[0],lc[1]),Math.hypot(W-lc[0],lc[1]),Math.hypot(lc[0],H-lc[1]),Math.hypot(W-lc[0],H-lc[1]))+40,o={r:0};
+ tl.to(o,{r:rad,duration:.85,ease:'power2.inOut',onUpdate:function(){b2.style.clipPath='circle('+o.r+'px at '+lc[0]+'px '+lc[1]+'px)'},onComplete:function(){bg($('#b1'),nf);document.body.style.background=nf.c2;b2.style.clipPath='circle(0px at 50% 50%)'}},'fl')
+ .to(lid.it,{rotation:180,scale:.94,duration:.28,ease:'power2.in'},'fl')
+ .add(function(){cu=to;setArt();gsap.set(lid.it,{x:-118,y:-22,rotation:180,scale:.94});gsap.set(mints.map(function(m){return m.it}),{opacity:0});gsap.set([fruit.it,O.stk.it],{scale:0});gsap.set(sp.it,{clipPath:'circle(0% at 97% 88%)'});gsap.set(h1.querySelectorAll('.ch'),{yPercent:115});gsap.set(['#desc','#num'],{opacity:0})})
+ .to(lid.it,{rotation:360,scale:1,duration:.34,ease:'power2.out'})
+ .set(lid.it,{rotation:0})
+ .add(function(){burst(false)})}
+// controls
+var up=$('#up'),dn=$('#dn');up.onclick=function(){go(cu-1)};dn.onclick=function(){go(cu+1)};
+addEventListener('keydown',function(e){if(e.key=='ArrowDown'||e.key=='ArrowRight')go(cu+1);if(e.key=='ArrowUp'||e.key=='ArrowLeft')go(cu-1)});
+var acc=0,wt;addEventListener('wheel',function(e){acc+=e.deltaY;clearTimeout(wt);wt=setTimeout(function(){acc=0},300);if(Math.abs(acc)>60){go(cu+(acc>0?1:-1));acc=0}},{passive:true});
+var t0;addEventListener('touchstart',function(e){t0=e.target.closest('button')?null:[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+addEventListener('touchend',function(e){if(!t0)return;var dx=e.changedTouches[0].clientX-t0[0],dy=e.changedTouches[0].clientY-t0[1];t0=null;var d=Math.abs(dx)>Math.abs(dy)?dx:dy;if(Math.abs(d)>50)go(cu+(d<0?1:-1))},{passive:true});
+addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5});
+function pop(){gsap.fromTo('#q',{scale:1.5},{scale:1,duration:.4,ease:'back.out(3)'});price()}
+$('#mn').onclick=function(){if(qty>1){qty--;$('#q').textContent=qty;pop()}};$('#pl').onclick=function(){if(qty<9){qty++;$('#q').textContent=qty;pop()}};
+lid.pw.onclick=function(){gsap.fromTo(lid.it,{rotation:-5},{rotation:0,duration:1,ease:'elastic.out(1.2,.25)'});mints.forEach(function(m,i){gsap.fromTo(m.it,{y:-22-(i%3)*10,rotation:i%2?18:-18},{y:0,rotation:0,duration:1.1,ease:'elastic.out(1,.4)',delay:i*.02})})};
+lid.pw.style.cursor='pointer';lid.pw.style.pointerEvents='auto';
+$('#add').onclick=function(){var b=$('#add').getBoundingClientRect(),c=$('#cnt').getBoundingClientRect(),n=Math.min(5,qty),q=qty;
+ for(var i=0;i<n;i++){var el=document.createElement('div');el.style.cssText='position:fixed;z-index:9;width:44px;height:44px;pointer-events:none;color:#5a3220;left:'+(b.left+b.width/2-22)+'px;top:'+(b.top+b.height/2-22)+'px';el.innerHTML='<svg viewBox="0 0 100 100" width="44" height="44"><use href="#bn"/></svg>';document.body.appendChild(el);
+ (function(el,i){var dx=c.left+c.width/2-22-parseFloat(el.style.left),dy=c.top+c.height/2-22-parseFloat(el.style.top);
+ gsap.fromTo(el,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.15,delay:i*.07});
+ gsap.to(el,{x:dx,duration:.8,ease:'power1.inOut',delay:i*.07});gsap.to(el,{y:dy,duration:.8,ease:'back.in(1.1)',delay:i*.07});
+ gsap.to(el,{rotation:540,scale:.35,duration:.8,ease:'power1.in',delay:i*.07,onComplete:function(){el.remove()}})})(el,i)}
+ gsap.delayedCall(.8,function(){count+=q;$('#cnt').textContent=count;gsap.fromTo('#tin',{scale:1.14},{scale:1,duration:.7,ease:'elastic.out(1,.4)'});qty=1;$('#q').textContent=1;price()})};
+// idle loop
+function loop(ts){var t=ts/1000;mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+ for(var k in O){var o=O[k],d=k=='h'?0:o.d;o.pw.style.transform='translate('+(-mx*d*2)+'px,'+(-my*d*1.4)+'px)';
+  if(o.fl&&!RM){var a=t*o.fl[3]+o.fl[2];o.fw.style.transform='translate('+Math.cos(a*.8)*o.fl[0]*.5+'px,'+Math.sin(a)*o.fl[0]+'px) rotate('+Math.sin(a*.7)*o.fl[1]+'deg)'}}
+ h1.style.translate=(mx*5*2)+'px '+(my*5*1.4)+'px';requestAnimationFrame(loop)}
+bg($('#b1'),F[0]);document.body.style.background=F[0].c2;
+layout();addEventListener('resize',layout);
+document.fonts.ready.then(function(){layout();setArt();art.style.visibility='visible';requestAnimationFrame(loop);if(RM)return;busy=true;burst(true)});
+})();
+</script></body></html>
